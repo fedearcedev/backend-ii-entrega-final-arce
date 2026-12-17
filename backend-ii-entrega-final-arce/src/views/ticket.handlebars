@@ -1,0 +1,32 @@
+<div class="page-head">
+  <h1>Ticket {{ticket.code}}</h1>
+  <p class="count">{{formatDate ticket.purchase_datetime}}</p>
+</div>
+
+<p class="notice">Comprador: {{ticket.purchaser}}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Producto</th>
+      <th class="num">Precio</th>
+      <th class="num">Cantidad</th>
+      <th class="num">Subtotal</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each ticket.products}}
+      <tr>
+        <td>{{title}}</td>
+        <td class="num">{{formatPrice price}}</td>
+        <td class="num">{{quantity}}</td>
+        <td class="num">{{formatPrice subtotal}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<div class="total-row">
+  <a class="btn btn-ghost" href="/tickets">&larr; Volver</a>
+  <p class="total">Total: {{formatPrice ticket.amount}}</p>
+</div>

@@ -1,0 +1,53 @@
+<div class="page-head">
+  <h1>Mi carrito</h1>
+  <p class="count">{{units}} unidades</p>
+</div>
+
+{{#if isEmpty}}
+  <p class="empty">El carrito esta vacio. <a href="/products">Ver el catalogo</a></p>
+{{else}}
+  <table>
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th class="num">Precio</th>
+        <th class="num">Cantidad</th>
+        <th class="num">Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each items}}
+        <tr>
+          <td>
+            <a href="/products/{{product._id}}">{{product.title}}</a>
+            <div class="meta">
+              <span>{{product.category}}</span><span>stock {{product.stock}}</span>
+              {{#if lowStock}}<span class="warn">sin stock suficiente</span>{{/if}}
+            </div>
+          </td>
+          <td class="num">{{formatPrice product.price}}</td>
+          <td class="num">
+            <input type="number" class="qty cart-qty" min="1" value="{{quantity}}"
+                   data-cart="{{../cartId}}" data-product="{{product._id}}">
+          </td>
+          <td class="num">{{formatPrice subtotal}}</td>
+          <td class="num">
+            <button class="btn btn-danger remove-item" data-cart="{{../cartId}}" data-product="{{product._id}}">Quitar</button>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <div class="total-row">
+    <button class="btn btn-ghost" id="clearCart" data-cart="{{cartId}}">Vaciar carrito</button>
+    <p class="total">Total: {{formatPrice total}}</p>
+    <button class="btn btn-accent" id="purchaseCart" data-cart="{{cartId}}">Finalizar compra</button>
+  </div>
+  <p class="notice">Si algun producto no tiene stock suficiente, se compra el resto y ese producto queda en el carrito.</p>
+{{/if}}
+
+<p style="margin-top:24px"><a href="/products">&larr; Seguir comprando</a></p>
+
+<script src="/js/cart-view.js"></script>

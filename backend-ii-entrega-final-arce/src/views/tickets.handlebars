@@ -1,0 +1,31 @@
+<div class="page-head">
+  <h1>{{#if isAdmin}}Ventas{{else}}Mis compras{{/if}}</h1>
+  <p class="count">{{tickets.length}} tickets</p>
+</div>
+
+{{#if isEmpty}}
+  <p class="empty">Todavia no hay compras. <a href="/products">Ver el catalogo</a></p>
+{{else}}
+  <table>
+    <thead>
+      <tr>
+        <th>Codigo</th>
+        <th>Fecha</th>
+        {{#if isAdmin}}<th>Comprador</th>{{/if}}
+        <th class="num">Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each tickets}}
+        <tr>
+          <td>{{code}}</td>
+          <td>{{formatDate purchase_datetime}}</td>
+          {{#if ../isAdmin}}<td>{{purchaser}}</td>{{/if}}
+          <td class="num">{{formatPrice amount}}</td>
+          <td class="num"><a class="btn btn-ghost" href="/tickets/{{id}}">Ver</a></td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+{{/if}}

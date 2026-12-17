@@ -1,0 +1,85 @@
+<div class="page-head">
+  <h1>Catalogo</h1>
+  <p class="count">pagina {{pagination.page}} de {{pagination.totalPages}}</p>
+</div>
+
+<form class="filters" method="GET" action="/products">
+  <div class="field">
+    <label for="query">Filtrar por</label>
+    <select name="query" id="query">
+      <option value="">Todos los productos</option>
+      <option value="available:true" {{#if (eq filters.query "available:true")}}selected{{/if}}>Solo disponibles</option>
+      <option value="available:false" {{#if (eq filters.query "available:false")}}selected{{/if}}>Sin stock</option>
+      {{#each categories}}
+        <option value="category:{{this}}" {{#if (eq ../filters.query (concat "category:" this))}}selected{{/if}}>Categoria: {{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="sort">Precio</label>
+    <select name="sort" id="sort">
+      <option value="">Sin ordenar</option>
+      <option value="asc" {{#if (eq filters.sort "asc")}}selected{{/if}}>Menor a mayor</option>
+      <option value="desc" {{#if (eq filters.sort "desc")}}selected{{/if}}>Mayor a menor</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="limit">Por pagina</label>
+    <input type="number" name="limit" id="limit" min="1" max="50" value="{{filters.limit}}">
+  </div>
+
+  <button class="btn" type="submit">Aplicar filtros</button>
+  <a class="btn btn-ghost" href="/products">Limpiar</a>
+</form>
+
+{{#if products.length}}
+  <div class="grid">
+    {{#each products}}
+      <article class="card">
+        <div>
+          {{#if status}}
+            <span class="chip">{{category}}</span>
+          {{else}}
+            <span class="chip chip-off">{{category}} · sin stock</span>
+          {{/if}}
+        </div>
+        <h3><a href="/products/{{_id}}">{{title}}</a></h3>
+        <p>{{description}}</p>
+        <p class="price">{{formatPrice price}}</p>
+        <p class="meta"><span>cod {{code}}</span><span>stock {{stock}}</span></p>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="/products/{{_id}}">Ver detalle</a>
+          {{#unless @root.isAdmin}}
+            <button class="btn btn-accent add-to-cart" data-id="{{_id}}" {{#unless status}}disabled{{/unless}}>Agregar</button>
+          {{/unless}}
+        </div>
+      </article>
+    {{/each}}
+  </div>
+
+  <nav class="pagination">
+    {{#if pagination.hasPrevPage}}
+      <a href="{{pagination.prevLink}}">&larr; Anterior</a>
+    {{else}}
+      <span class="disabled">&larr; Anterior</span>
+    {{/if}}
+
+    {{#each pagination.pages}}
+      {{#if active}}
+        <span class="current">{{number}}</span>
+      {{else}}
+        <a href="{{link}}">{{number}}</a>
+      {{/if}}
+    {{/each}}
+
+    {{#if pagination.hasNextPage}}
+      <a href="{{pagination.nextLink}}">Siguiente &rarr;</a>
+    {{else}}
+      <span class="disabled">Siguiente &rarr;</span>
+    {{/if}}
+  </nav>
+{{else}}
+  <p class="empty">No hay productos que coincidan con el filtro. Proba con otra categoria o limpia los filtros.</p>
+{{/if}}

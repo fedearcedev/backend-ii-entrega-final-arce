@@ -1,0 +1,23 @@
+<div class="page-head">
+  <h1>Mi perfil</h1>
+  <p class="count"><span class="role-badge">{{user.role}}</span></p>
+</div>
+
+<article class="detail">
+  <dl class="spec">
+    <div><dt>Nombre</dt><dd>{{user.full_name}}</dd></div>
+    <div><dt>Email</dt><dd>{{user.email}}</dd></div>
+    <div><dt>Edad</dt><dd>{{#if user.age}}{{user.age}}{{else}}-{{/if}}</dd></div>
+    <div><dt>Rol</dt><dd>{{user.role}}</dd></div>
+    {{#if user.cart}}<div><dt>Carrito</dt><dd>{{user.cart}}</dd></div>{{/if}}
+  </dl>
+  <p class="notice">Estos datos vienen del mismo DTO que devuelve <code>/api/sessions/current</code>: no incluyen la contrasena ni datos internos.</p>
+  <div class="card-actions">
+    {{#if isAdmin}}
+      <a class="btn btn-accent" href="/realtimeproducts">Administrar productos</a>
+    {{else}}
+      <a class="btn btn-accent" href="/carts/{{user.cart}}">Ir a mi carrito</a>
+    {{/if}}
+    <a class="btn btn-ghost" href="/tickets">{{#if isAdmin}}Ver ventas{{else}}Mis compras{{/if}}</a>
+  </div>
+</article>

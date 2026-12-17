@@ -1,0 +1,19 @@
+<div class="page-head">
+  <h1>Productos en tiempo real</h1>
+  <p class="count" id="rtCount"></p>
+</div>
+
+<form class="rt-form" id="rtForm">
+  <div class="field"><label for="rt-title">Titulo</label><input id="rt-title" name="title" required></div>
+  <div class="field"><label for="rt-code">Codigo</label><input id="rt-code" name="code" required></div>
+  <div class="field"><label for="rt-price">Precio</label><input id="rt-price" name="price" type="number" min="0" step="0.01" required></div>
+  <div class="field"><label for="rt-stock">Stock</label><input id="rt-stock" name="stock" type="number" min="0" required></div>
+  <div class="field"><label for="rt-category">Categoria</label><input id="rt-category" name="category" required></div>
+  <div class="field full"><label for="rt-description">Descripcion</label><input id="rt-description" name="description" required></div>
+  <button class="btn btn-accent full" type="submit">Crear producto</button>
+</form>
+
+<div class="grid" id="rtList"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtime.js"></script>

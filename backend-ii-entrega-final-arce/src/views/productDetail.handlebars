@@ -1,0 +1,35 @@
+<p><a href="javascript:history.back()">&larr; Volver al catalogo</a></p>
+
+<article class="detail">
+  <div>
+    {{#if product.status}}
+      <span class="chip">{{product.category}}</span>
+    {{else}}
+      <span class="chip chip-off">{{product.category}} · sin stock</span>
+    {{/if}}
+    <h1>{{product.title}}</h1>
+    <p>{{product.description}}</p>
+  </div>
+
+  <p class="price">{{formatPrice product.price}}</p>
+
+  <dl class="spec">
+    <div><dt>Codigo</dt><dd>{{product.code}}</dd></div>
+    <div><dt>Categoria</dt><dd>{{product.category}}</dd></div>
+    <div><dt>Stock</dt><dd>{{product.stock}}</dd></div>
+    <div><dt>Estado</dt><dd>{{#if product.status}}Disponible{{else}}No disponible{{/if}}</dd></div>
+    <div><dt>Id</dt><dd>{{product._id}}</dd></div>
+  </dl>
+
+  <div class="card-actions">
+    {{#if isAdmin}}
+      <a class="btn btn-accent" href="/realtimeproducts">Administrar productos</a>
+    {{else}}
+      <input type="number" class="qty" id="detailQty" value="1" min="1" max="{{product.stock}}">
+      <button class="btn btn-accent add-to-cart" data-id="{{product._id}}" data-qty-input="detailQty" {{#unless product.status}}disabled{{/unless}}>
+        Agregar al carrito
+      </button>
+    {{/if}}
+    <a class="btn btn-ghost" href="/products">Seguir comprando</a>
+  </div>
+</article>

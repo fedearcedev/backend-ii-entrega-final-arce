@@ -1,0 +1,19 @@
+<section class="auth-card">
+  <h1>Iniciar sesion</h1>
+  <form id="loginForm" class="auth-form" data-next="{{next}}">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="password">Contrasena</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-accent" type="submit">Ingresar</button>
+  </form>
+  <p class="auth-links">
+    <a href="/forgot-password">Olvide mi contrasena</a> · <a href="/register">Crear una cuenta</a>
+  </p>
+</section>
+
+<script src="/js/auth.js"></script>

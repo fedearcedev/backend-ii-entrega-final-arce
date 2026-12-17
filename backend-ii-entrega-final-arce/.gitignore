@@ -1,0 +1,5 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+*.log
+# El .env se incluye a pedido de la consigna (no subir credenciales reales a un repo publico)

@@ -1,0 +1,29 @@
+<section class="auth-card">
+  <h1>Crear cuenta</h1>
+  <form id="registerForm" class="auth-form">
+    <div class="field">
+      <label for="first_name">Nombre</label>
+      <input id="first_name" name="first_name" autocomplete="given-name" required>
+    </div>
+    <div class="field">
+      <label for="last_name">Apellido</label>
+      <input id="last_name" name="last_name" autocomplete="family-name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="age">Edad</label>
+      <input id="age" name="age" type="number" min="0">
+    </div>
+    <div class="field">
+      <label for="password">Contrasena (minimo 6 caracteres)</label>
+      <input id="password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+    </div>
+    <button class="btn btn-accent" type="submit">Registrarme</button>
+  </form>
+  <p class="auth-links">¿Ya tenes cuenta? <a href="/login">Ingresa</a></p>
+</section>
+
+<script src="/js/auth.js"></script>

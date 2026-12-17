@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} | Almacen Node</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body data-role="{{user.role}}" data-cart="{{user.cart}}">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/products">Almacen <span>/node</span></a>
+      <nav>
+        <a href="/products">Productos</a>
+        {{#if user}}
+          {{#if isAdmin}}
+            <a href="/realtimeproducts">Administrar</a>
+            <a href="/tickets">Ventas</a>
+          {{else}}
+            <a href="/carts/{{user.cart}}">Mi carrito</a>
+            <a href="/tickets">Mis compras</a>
+          {{/if}}
+          <a href="/profile">{{user.first_name}} <span class="role-badge">{{user.role}}</span></a>
+          <a href="#" id="logoutLink">Salir</a>
+        {{else}}
+          <a href="/login">Ingresar</a>
+          <a href="/register">Crear cuenta</a>
+        {{/if}}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      {{{body}}}
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/cart-client.js"></script>
+</body>
+</html>
